@@ -9,7 +9,7 @@ export function Cartao({ nome, detalhe, codigo, qr }: Props) {
       <div className="absolute inset-[5.5cqw] grid grid-cols-[47%_1fr] gap-[5cqw]">
         <svg viewBox={`0 0 ${lado} ${lado}`} className="w-full self-center" role="img" aria-label={`QR Code do cartão ${codigo}`} shapeRendering="geometricPrecision">
           {qr.flatMap((linha, y) =>
-            linha.map((cheio, x) => cheio && <rect key={`${x}-${y}`} data-modulo x={x + 0.02} y={y + 0.02} width="0.96" height="0.96" rx="0.22" fill="currentColor" />),
+            linha.map((cheio, x) => cheio && <rect key={`${x}-${y}`} data-modulo x={x} y={y} width="1" height="1" rx="0.2" fill="currentColor" />),
           )}
         </svg>
         <div className="flex min-w-0 flex-col">
