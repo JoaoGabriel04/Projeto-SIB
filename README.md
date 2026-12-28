@@ -1,46 +1,64 @@
-# 📌 Projeto SIB IFMA
+# SIB v2
 
-> O Projeto SIB tem como objetivo facilitar o controle de acesso dos estudantes do Instituto Federal do Maranhão (IFMA) por meio de um Sistema de Identificação Barramétrica (SIB). Cada aluno recebe um cartão com um QR Code, que deve ser utilizado para entrada no Instituto, garantindo mais segurança e eficiência no monitoramento.
+Identificação de alunos na entrada da escola com cartão de QR Code. Este é um trabalho de escola de 2022, refeito do zero em 2026.
 
-> Atualmente, o projeto não recebe atualizações desde sua última modificação em 2022, o que pode resultar em leve desorganização de arquivos e inconsistências na nomenclatura de pastas, arquivos, classes e IDs.
+![Página inicial do SIB: um cartão com QR Code ao lado do leitor da catraca](docs/abertura.webp)
 
-## 🚀 Tecnologias Utilizadas
+> **É uma demonstração.** Os alunos são fictícios, não há login e os dados ficam só no navegador. Não é um sistema oficial do IFMA.
 
-- HTML
-- CSS
-- JavaScript
+## O que dá para fazer
 
-## 🎮 Como Usar
+| Aluno | Portaria | Servidor |
+|---|---|---|
+| <img src="src/imagens/tela-aluno.webp" width="230" alt="Tela do aluno com o cartão ativo"> | <img src="src/imagens/tela-portaria.webp" width="230" alt="Tela da portaria com a palavra Liberado"> | <img src="src/imagens/tela-servidor.webp" width="230" alt="Tela do servidor com a lista de alunos"> |
+| Mostra o cartão em tela cheia, vê as entradas e avisa se perdeu | Lê o cartão pela câmera ou pelo código e vê quem pode entrar | Cadastra, busca, bloqueia, libera e emite cartões |
 
-1. Clone este repositório:
-   ```sh
-   git clone https://github.com/SIBIFMA/SIBIFMA.git
-   ```
-2. Acesse o diretório do projeto:
-   ```sh
-   cd SIBIFMA
-   ```
-3. Abra o arquivo `index.html` no navegador ou utilize um servidor local.
+**Para experimentar:** cadastre um aluno em *Servidor*, leia o código dele em *Portaria*, bloqueie e leia de novo.
 
-## 🛠 Funcionalidades
+## Como rodar
 
-- ✅ Na página para alunos, é presente uma aba especial para visualizar os estudantes já cadastrados e seus respectivos cartões já ajustados!.
-- ✅ Os Qr Codes presentes nos cartões são funcionais.
-- ✅ Na página para servidor, é presente uma aba especial para a criação de Qr Codes, e onde poderá cadastrar um novo aluno colocando suas informações.
-- ✅ Os Qr Codes são gerados via JS, e funcionam perfeitamente, de acordo com o que for escrito na caixa de texto.
+Precisa do [Node.js](https://nodejs.org) 24.
 
-## 📷 Demonstração
+```bash
+git clone -b SIB-v2 https://github.com/JoaoGabriel04/Projeto-SIB.git
+cd Projeto-SIB
+npm install
+npm run dev
+```
 
-1. Acesso à Página do Estudante: Usuário: admin / Senha: admin.
-![Tela de Login de entrar Estudante](screenshots/tela-login-estudante.png)
-2. Acesso à Página do Servidor: Usuário: advanced / Senha: admin.
-![Tela de Login para entrar Servidor](screenshots/tela-login-servidor.png)
+Abra http://localhost:3000. A câmera só funciona em `localhost` ou em endereço `https`.
 
-## 📄 Licença
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | liga o site para desenvolver |
+| `npm run build` e `npm start` | monta e liga a versão final |
+| `npm test` | testa as regras |
+| `npm run test:e2e` | testa o caminho completo no Chrome instalado, em tamanho de computador e de celular |
+| `npm run lint` | confere o código |
 
-Este projeto está sob a licença [MIT LICENSE](license.txt). Veja o arquivo LICENSE para mais detalhes.
+## O que mudou desde 2022
 
-## 👨‍💻 Autor
+| 2022 | 2026 |
+|---|---|
+| Senha escrita na própria página | Demonstração aberta, que diz que não tem senha |
+| O QR dizia "Liberado", e dava para falsificar | O QR leva só um código, e o sistema responde |
+| Uma página copiada para cada aluno | Uma só tela, que serve para qualquer aluno |
+| QR feito por um serviço que saiu do ar | QR criado no próprio site |
+| 28 MB, quase tudo em imagens | Cerca de 1,3 MB |
 
-Desenvolvido por **João Gabriel Castro Silva** - [JoãoGabriel04](https://github.com/JoaoGabriel04)
+## Feito com
 
+[Next.js](https://nextjs.org), [React](https://react.dev) e [TypeScript](https://www.typescriptlang.org) na estrutura; [Tailwind CSS](https://tailwindcss.com) e [shadcn/ui](https://ui.shadcn.com) no visual; [GSAP](https://gsap.com) na abertura; [React Hook Form](https://react-hook-form.com) e [Zod](https://zod.dev) no cadastro; [qrcode](https://github.com/soldair/node-qrcode) e [barcode-detector](https://github.com/Sec-ant/barcode-detector) para criar e ler o QR; [Vitest](https://vitest.dev) e [Playwright](https://playwright.dev) nos testes.
+
+```
+src/app/          páginas; (demo) reúne aluno, portaria e servidor
+src/components/   cartão, leitor, menu e componentes básicos em ui/
+src/lib/          regras do sistema, sem tela, com testes
+e2e/              teste do caminho completo
+```
+
+O plano do projeto está em [planta.md](planta.md). A versão de 2022 continua na ramificação [`main`](https://github.com/JoaoGabriel04/Projeto-SIB/tree/main).
+
+## Autoria
+
+João Gabriel Castro Silva, com cinco colegas de turma na versão de 2022. Licença [MIT](LICENSE).
