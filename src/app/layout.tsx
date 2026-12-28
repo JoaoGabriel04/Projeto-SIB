@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "O SIB identifica cada aluno na entrada da escola com um cartão de QR Code. Projeto estudantil de 2022, refeito em 2026.",
 };
 
-export const viewport: Viewport = { themeColor: "#1fe3a2" };
+export const viewport: Viewport = { themeColor: "#1fe3a2", viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Abertura } from "@/components/abertura";
 import { Logo } from "@/components/logo";
 import { codigoDeExemplo, NOME_EXEMPLO } from "@/lib/cartao-exemplo";
@@ -14,7 +15,10 @@ export default function Inicio() {
     <>
       <header className="absolute inset-x-0 top-0 z-20 flex h-20 items-center justify-between px-5 largo:px-[6vw] lg:h-24">
         <Logo className="size-11 lg:size-13" />
-        <a href="#como-funciona" className="hidden rounded-lg py-3 font-semibold largo:block underline-offset-4 hover:underline">Como funciona</a>
+        <nav aria-label="Principal" className="flex items-center gap-8 font-semibold">
+          <a href="#como-funciona" className="hidden rounded-lg py-3 underline-offset-4 hover:underline largo:block">Como funciona</a>
+          <Link href="/entrar" className="rounded-lg py-3 underline-offset-4 hover:underline">Experimentar</Link>
+        </nav>
       </header>
       <main>
         <Abertura qrInicial={matrizQr(codigoDeExemplo(NOME_EXEMPLO))} />

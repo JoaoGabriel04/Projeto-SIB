@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 /* Two columns: wide screens and phones held sideways. */
 @custom-variant largo {
@@ -16,6 +18,24 @@
   --color-amarelo: #ffc83d;
   --color-vermelho: #c42b1c;
   --color-white: #ffffff;
+  /* names used by the shadcn components */
+  --color-background: #ffffff;
+  --color-foreground: #07281f;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #07281f;
+  --color-primary: #07281f;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #eafbf4;
+  --color-secondary-foreground: #07281f;
+  --color-muted: #eafbf4;
+  --color-muted-foreground: #4a655c;
+  --color-accent: #eafbf4;
+  --color-accent-foreground: #07281f;
+  --color-destructive: #c42b1c;
+  --color-border: #c5ddd3;
+  --color-input: #07281f;
+  --color-ring: #07281f;
+  --color-black: #000000;
   --font-titulo: var(--font-unbounded), sans-serif;
   --font-sans: var(--font-figtree), sans-serif;
 }
@@ -32,4 +52,11 @@ button, a, label { touch-action: manipulation; }
 .palco { --cartao: min(64vw, 300px); }
 @media (min-width: 900px), (min-width: 600px) and (max-height: 500px) { .palco { --cartao: min(31vw, 480px); } }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+}

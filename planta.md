@@ -1,6 +1,6 @@
 # Planta: novo SIB (2026)
 
-Refatoração do projeto escolar de 2022. Situação: **aprovada em 2026-12-28; etapa 1 em revisão**.
+Refatoração do projeto escolar de 2022. Situação: **aprovada em 2026-12-28; etapa 1 aprovada**.
 Pasta: `C:\Projetos\sib`. Ramificação: `refatoracao-2026` (a `main` fica intacta). Enviar ao GitHub só depois de aprovado e conferido.
 
 ## 1. O que existe hoje
@@ -95,3 +95,28 @@ Cada etapa pronta vira um registro no `git`. Os arquivos de 2022 saem desta rami
 ## 10. Precisa de você
 - **Créditos:** a página "Sobre" de 2022 lista você e mais cinco colegas. Por padrão, entram o seu nome e "com cinco colegas de turma"; os nomes deles, só se eles concordarem.
 - **Celular:** testar a abertura e a câmera no seu iPhone.
+
+## 11. Áreas internas: desenho e contrato
+
+**Regra visual:** a ousadia é o painel de estado, grande, com os quadradinhos da logo (`Matriz`). O resto é calmo: fundo branco, `menta-clara` para separar, cantos `rounded-3xl` em blocos grandes e `rounded-xl` em controles. Títulos `font-titulo`; texto de 16 px ou mais. Não usar: grade de cartõezinhos iguais, sombras cinza em tudo, rótulos em maiúsculas, texto com ponto do meio, seção que surge com a rolagem, animação que faça esperar.
+
+**Pronto para usar:** `useSib()` e `sib` (`@/lib/armazem`), tipos e `esquemaCadastro`, `TURMAS`, `normalizarCodigo` (`@/lib/sib`), `CANCELADO_EXEMPLO` (`@/lib/exemplos`), `horaDe`, `diaDe`, `ehHoje` (`@/lib/datas`), `matrizQr` (`@/lib/qr`), `Cartao`, `Matriz`, `Selo`, `Esqueleto`, `Button`, `Input`, `Dialog`, `toast` do `sonner` com `action` para desfazer. `useSib()` devolve `null` até ler o navegador: mostrar `Esqueleto` do mesmo tamanho do conteúdo.
+
+**`/aluno`** (dono: subagente aluno; pasta `src/app/(demo)/aluno/`)
+- Principal: o cartão. Bloco grande `bg-menta` com `Cartao`, `Selo` e o botão "Mostrar na entrada", que abre o QR em tela cheia, fundo branco, o maior possível, com nome e botão de fechar (e Esc). Tenta manter a tela acesa (`navigator.wakeLock`, sem erro se não houver).
+- Cartão bloqueado ou perdido: o bloco muda de cor, o cartão fica apagado e o texto diz o que fazer ("Procure a secretaria para receber um cartão novo"). O QR em tela cheia não abre.
+- "Perdi meu cartão": janela de confirmação que explica que o cartão para de abrir a catraca e que só o servidor emite outro. O aviso tem "Desfazer".
+- "Suas entradas": lista por dia, com a hora e o resultado. Vazia: "Nenhuma entrada ainda. Mostre o cartão na portaria."
+- "Ver como": `select` com rótulo para trocar de aluno (`sib.verComo`).
+
+**`/portaria`** (dono: subagente portaria; pasta `src/app/(demo)/portaria/` e `public/leitor/`)
+- Principal: o resultado, lido a três metros. Painel enorme que troca de cor: espera `tinta`, liberado `menta`, bloqueado e cancelado `vermelho`, perdido `amarelo`, desconhecido `tinta` com sinal de dúvida. Traz `Matriz`, a palavra grande, nome, turma e o que fazer. `role="status"`. Volta à espera em 6 s, mas uma leitura nova entra na hora.
+- Três jeitos de ler: câmera (botão "Ligar câmera", nunca sozinha), digitar o código, e "Cartões de exemplo", com um de cada resultado.
+- Câmera: `barcode-detector/ponyfill` importado só ao ligar, formato `qr_code`, arquivo `.wasm` servido por `public/leitor/` (nada de servidor de terceiros). Preferir a traseira. Parar ao desligar, sair ou esconder a página. Mensagens próprias para: permissão negada, sem câmera, câmera ocupada, página sem `https`. Um cartão parado diante da câmera conta uma vez: só lê de novo depois de sair da imagem.
+- "Entradas de hoje": quantas liberadas e quantas barradas, e a lista com hora, nome e resultado (ícone e palavra).
+
+**`/servidor`** (dono: subagente servidor; pasta `src/app/(demo)/servidor/`)
+- Principal: achar um aluno e agir. Busca por nome, matrícula ou código (sem ligar para acento) e filtro por situação com a contagem, os dois no endereço (`?busca=&situacao=`), com `Suspense`.
+- Lista: tabela de verdade no computador; no celular, cada aluno vira um bloco. Ações: "Bloquear" e "Liberar" com "Desfazer" no aviso; "Emitir novo cartão" com confirmação que diz que o antigo deixa de funcionar para sempre.
+- "Cadastrar aluno": janela com nome, matrícula e turma, React Hook Form + Zod, todos os erros juntos, foco no primeiro. Ao salvar, mostra o `Cartao` novo, com "Cadastrar outro" e "Concluir".
+- Vazio na busca: diz o que foi procurado e oferece "Limpar busca".
