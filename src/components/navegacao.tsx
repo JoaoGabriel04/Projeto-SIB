@@ -42,7 +42,7 @@ export function Navegacao() {
   return (
     <header className="bg-tinta text-white [--color-ring:white] [&_:focus-visible]:outline-menta max-md:pt-[env(safe-area-inset-top)] md:sticky md:top-0 md:flex md:h-dvh md:w-60 md:shrink-0 md:flex-col md:overflow-y-auto md:p-5">
       <div className="flex h-16 items-center justify-between px-5 md:h-auto md:px-0">
-        <Link href="/" aria-label="SIB, página inicial" className="rounded-lg"><Logo className="size-10 text-menta md:size-14" /></Link>
+        <Link href="/" prefetch={false} aria-label="SIB, página inicial" className="rounded-lg"><Logo className="size-10 text-menta md:size-14" /></Link>
         <Recomecar className="md:hidden" />
       </div>
       <nav aria-label="Áreas" className="max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-40 max-md:bg-tinta max-md:pb-[env(safe-area-inset-bottom)] md:mt-10 [@media(max-height:500px)]:md:mt-4">

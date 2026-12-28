@@ -95,7 +95,7 @@ test("home to the areas; broken stored data falls back to the samples", async ({
   await expect(page.getByText("Ana Lima").filter({ visible: true }).first()).toBeVisible();
 });
 
-for (const rota of ["/", "/entrar", "/aluno", "/portaria", "/servidor"])
+for (const rota of ["/", "/ajuda", "/sobre", "/entrar", "/aluno", "/portaria", "/servidor"])
   test(`${rota} fits narrow and low screens`, async ({ page }) => {
     for (const [width, height] of [[320, 568], [780, 390], [768, 1024], [1920, 1000]]) {
       await page.setViewportSize({ width, height });

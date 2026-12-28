@@ -1,10 +1,10 @@
 # Planta: novo SIB (2026)
 
-Refatoração do projeto escolar de 2022. Situação: **aprovada em 2026-12-28; etapas 1 a 3 prontas**.
+Refatoração do projeto escolar de 2022. Situação: **aprovada em 2026-12-28; etapas 1 a 5 prontas, falta celular real**.
 Pasta: `C:\Projetos\sib`. Ramificação: `refatoracao-2026` (a `main` fica intacta). Enviar ao GitHub só depois de aprovado e conferido.
 
 ## 1. O que existe hoje
-20 páginas HTML, 27 MB, quase tudo em imagens grandes sem compressão.
+18 páginas HTML, 28 MB, quase tudo em imagens grandes sem compressão.
 
 | Hoje | Problema | No novo |
 |---|---|---|

@@ -1,8 +1,9 @@
+import { CODIGO_EXEMPLO, NOME_EXEMPLO } from "./cartao-exemplo";
 import { TURMAS, type Aluno, type Estado, type Leitura } from "./sib";
 
 /** Invented people. The codes are fixed so a sample card shown on one device is known on another. */
 const ALUNOS: Aluno[] = [
-  { id: "ana", nome: "Ana Lima", matricula: "EX26001", turma: TURMAS[2], codigo: "SIB-7K2MQ9XA", situacao: "ativo" },
+  { id: "ana", nome: NOME_EXEMPLO, matricula: "EX26001", turma: TURMAS[2], codigo: CODIGO_EXEMPLO, situacao: "ativo" },
   { id: "bento", nome: "Bento Farias", matricula: "EX26002", turma: TURMAS[2], codigo: "SIB-H4TW8RCE", situacao: "ativo" },
   { id: "cecilia", nome: "Cecília Prado", matricula: "EX26003", turma: TURMAS[0], codigo: "SIB-N9FD3VJU", situacao: "bloqueado" },
   { id: "davi", nome: "Davi Moura", matricula: "EX26004", turma: TURMAS[1], codigo: "SIB-Q6YB5LSG", situacao: "ativo" },

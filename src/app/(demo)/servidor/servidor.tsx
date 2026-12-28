@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { Search, UserPlus, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -11,16 +12,11 @@ import { Input } from "@/components/ui/input";
 import { sib, useSib } from "@/lib/armazem";
 import type { Aluno, Situacao } from "@/lib/sib";
 import { cn } from "@/lib/utils";
-import { Cadastro } from "./cadastro";
 import { Carregando } from "./carregando";
-import { buscar, lerSituacao } from "./filtro";
+import { buscar, FILTROS, lerSituacao } from "./filtro";
 
-const FILTROS: { valor: Situacao | null; nome: string; marca: string }[] = [
-  { valor: null, nome: "Todos", marca: "bg-folha" },
-  { valor: "ativo", nome: "Ativos", marca: "bg-menta" },
-  { valor: "bloqueado", nome: "Bloqueados", marca: "bg-vermelho" },
-  { valor: "perdido", nome: "Perdidos", marca: "bg-amarelo" },
-];
+/** Loads right after the list shows, so the form libraries do not hold the first paint. */
+const Cadastro = dynamic(() => import("./cadastro").then((m) => m.Cadastro));
 
 /** The address is the state of the filters; replaceState adds no history entry and does not scroll. */
 function escrever(campos: Record<string, string>) {
