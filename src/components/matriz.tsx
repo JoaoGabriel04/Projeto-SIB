@@ -14,7 +14,7 @@ type Props = { sinal: keyof typeof SINAIS; cor: string; apagado?: string; classN
 
 export function Matriz({ sinal, cor, apagado = "bg-white/10", className }: Props) {
   return (
-    <div aria-hidden className={cn("grid grid-cols-5 gap-[6%]", className)}>
+    <div aria-hidden className={cn("grid aspect-square grid-cols-5 gap-[6%]", className)}>
       {SINAIS[sinal].join("").split("").map((c, i) => (
         <span key={i} className={cn("aspect-square rounded-[22%] transition-colors duration-150", c === "1" ? cor : apagado)} />
       ))}

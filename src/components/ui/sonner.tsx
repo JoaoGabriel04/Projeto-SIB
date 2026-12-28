@@ -6,6 +6,7 @@ import { Toaster as Sonner } from "sonner"
 export function Toaster() {
   return (
     <Sonner
+      className="font-sans!"
       position="bottom-center"
       mobileOffset={{ bottom: "calc(5.5rem + env(safe-area-inset-bottom))" }}
       duration={6000}

@@ -14,7 +14,7 @@ export const viewport: Viewport = { themeColor: "#1fe3a2", viewportFit: "cover" 
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${unbounded.variable} ${figtree.variable} antialiased`}>
+    <html lang="pt-BR" data-scroll-behavior="smooth" className={`${unbounded.variable} ${figtree.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );

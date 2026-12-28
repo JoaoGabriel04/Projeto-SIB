@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { Portaria } from "./portaria";
 
-export const metadata: Metadata = { title: "Portaria | SIB" };
+export const metadata: Metadata = { title: "Portaria | SIB", description: "Leia cartões do SIB pela câmera ou pelo código e veja na hora quem pode entrar." };
 
 export default function PaginaPortaria() {
-  return <h1 className="font-titulo text-3xl">Portaria</h1>;
+  return <Portaria />;
 }

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { Aluno } from "./aluno";
 
 export const metadata: Metadata = { title: "Aluno | SIB" };
 
 export default function PaginaAluno() {
-  return <h1 className="font-titulo text-3xl">Aluno</h1>;
+  return <Aluno />;
 }

@@ -1,6 +1,6 @@
 # Planta: novo SIB (2026)
 
-Refatoração do projeto escolar de 2022. Situação: **aprovada em 2026-12-28; etapa 1 aprovada**.
+Refatoração do projeto escolar de 2022. Situação: **aprovada em 2026-12-28; etapas 1 a 3 prontas**.
 Pasta: `C:\Projetos\sib`. Ramificação: `refatoracao-2026` (a `main` fica intacta). Enviar ao GitHub só depois de aprovado e conferido.
 
 ## 1. O que existe hoje

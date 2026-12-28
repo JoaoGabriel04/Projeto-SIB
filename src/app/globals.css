@@ -41,6 +41,7 @@
 }
 
 html { background: var(--color-menta); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+html:has(#conteudo) { background: var(--color-white); } /* inner areas: no green strip beside an open dialog */
 body { background: var(--color-white); color: var(--color-tinta); font-family: var(--font-sans); }
 :focus-visible { outline: 3px solid var(--color-tinta); outline-offset: 3px; }
 button, a, label { touch-action: manipulation; }

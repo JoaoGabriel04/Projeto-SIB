@@ -45,7 +45,7 @@ export function Navegacao() {
         <Link href="/" aria-label="SIB, página inicial" className="rounded-lg"><Logo className="size-10 text-menta md:size-14" /></Link>
         <Recomecar className="md:hidden" />
       </div>
-      <nav aria-label="Áreas" className="max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-40 max-md:bg-tinta max-md:pb-[env(safe-area-inset-bottom)] md:mt-10">
+      <nav aria-label="Áreas" className="max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-40 max-md:bg-tinta max-md:pb-[env(safe-area-inset-bottom)] md:mt-10 [@media(max-height:500px)]:md:mt-4">
         <ul className="flex max-md:justify-around md:flex-col md:gap-2">
           {AREAS.map(({ href, nome, Icone }) => (
             <li key={href} className="max-md:flex-1">
@@ -58,7 +58,7 @@ export function Navegacao() {
         </ul>
       </nav>
       <div className="mt-auto max-md:hidden">
-        <p className="px-3 text-sm leading-normal text-white/75">Demonstração com alunos fictícios. Os dados ficam só neste aparelho.</p>
+        <p className="px-3 pt-4 text-sm [@media(max-height:500px)]:hidden leading-normal text-white/75">Demonstração com alunos fictícios. Os dados ficam só neste aparelho.</p>
         <Recomecar className="mt-3 w-full" />
       </div>
     </header>
