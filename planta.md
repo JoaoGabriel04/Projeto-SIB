@@ -1,7 +1,7 @@
 # Planta: novo SIB (2026)
 
 Refatoração do projeto escolar de 2022. Situação: **aprovada em 2026-12-28; etapas 1 a 5 prontas, falta celular real**.
-Pasta: `C:\Projetos\sib`. Ramificação: `refatoracao-2026` (a `main` fica intacta). Enviar ao GitHub só depois de aprovado e conferido.
+Ramificação: `SIB-v2` (a `main` fica intacta). Enviar ao GitHub só depois de aprovado e conferido.
 
 ## 1. O que existe hoje
 18 páginas HTML, 28 MB, quase tudo em imagens grandes sem compressão.
@@ -14,7 +14,7 @@ Pasta: `C:\Projetos\sib`. Ramificação: `refatoracao-2026` (a `main` fica intac
 | Sete páginas quase iguais, uma por aluno | copiar para cada aluno | uma página com dados |
 | Erros do cadastro aparecem um por vez, só em cor | difícil de corrigir | todos juntos, com o motivo ao lado |
 | Fundos de montanha e floresta | não têm ligação com o assunto | o cartão e a catraca são a imagem |
-| Nomes e matrículas de pessoas reais | dados pessoais expostos | só alunos fictícios |
+| Alunos escritos à mão nas páginas | nada muda sem editar o código | só alunos fictícios |
 
 Fica: o nome, a logo de quadradinhos, o verde, os três perfis e as funções.
 
